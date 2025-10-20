@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>차병건 1등 과학 연구소</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        /* 로딩 스피너 스타일 */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Prose 스타일 (AI 리포트용) */
+        .prose h3 {
+            margin-bottom: 1em;
+            font-size: 1.25em;
+        }
+        .prose p {
+            margin-bottom: 1em;
+            line-height: 1.7;
+        }
+        .prose ul {
+            margin-left: 1.5em;
+            list-style-type: disc;
+        }
+        .prose li {
+            margin-bottom: 0.5em;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <header class="text-center mb-8">
+            <h1 id="main-title" class="text-4xl font-bold text-cyan-600">차병건 1등 과학 연구소</h1>
+            <p class="text-slate-500 mt-2">학생의 빛나는 미래를 위해 최선을 다하겠습니다.</p>
+        </header>
+
+        <!-- 반 및 학생 선택 드롭다운 -->
+        <section class="mb-8 bg-white p-6 rounded-2xl shadow-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="class-select" class="block mb-2 text-lg font-bold text-slate-700">반 선택:</label>
+                    <select id="class-select" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        <option value="">-- 반을 먼저 선택하세요 --</option>
+                    </select>
+                </div>
+                <div id="student-select-container" class="hidden">
+                    <label for="student-select" class="block mb-2 text-lg font-bold text-slate-700">학생 선택:</label>
+                    <select id="student-select" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        <option>-- 학생을 선택하세요 --</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- ✨ AI 기능 섹션 -->
+        <section id="ai-feature-section" class="mb-8 hidden">
+            <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                <h3 class="text-xl font-bold text-slate-800 mb-2">AI 종합 학습 리포트</h3>
+                <p class="text-slate-500 mb-4">학생의 성적, 과제 현황을 바탕으로 AI가 종합적인 학습 상태를 분석하고 맞춤 조언을 제공합니다.</p>
+                <button id="generate-report-btn" class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:from-purple-600 hover:to-indigo-700 transition-transform transform hover:scale-105 shadow-md">
+                    ✨ AI 리포트 생성하기
+                </button>
+            </div>
+        </section>
+
+        <!-- 0. 전체 공지사항 (모든 학생에게 동일하게 보임) -->
+        <section id="announcements" class="mb-16">
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="p-6 sm:p-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-1 border-l-4 border-amber-500 pl-3">전체 공지사항</h2>
+                    <p class="text-slate-500 mb-6">학원의 주요 소식 및 변경 사항을 확인해 주세요.</p>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="font-semibold text-slate-700">
+                                <span class="text-indigo-600 font-bold">[중요]</span> 11월 모의고사 대비 특강 신청 안내
+                            </p>
+                            <p class="text-sm text-slate-500 mt-1">신청 기간: 10월 20일 ~ 10월 27일</p>
+                            <p class="text-sm text-slate-600 mt-2">
+                                11월 전국연합학력평가를 대비하여 주요 과목 파이널 특강을 개설합니다. 데스크 또는 온라인으로 신청 바랍니다.
+                            </p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="font-semibold text-slate-700">
+                                <span class="text-teal-600 font-bold">[안내]</span> 추수감사절 연휴 학원 휴무 안내
+                            </p>
+                             <p class="text-sm text-slate-500 mt-1">휴무일: 11월 27일(목) ~ 11월 28일(금)</p>
+                            <p class="text-sm text-slate-600 mt-2">
+                                추수감사절 연휴로 학원이 휴무합니다. 수업 일정에 착오 없으시길 바랍니다. 보강 일정은 각 반 담당 선생님께서 별도 공지합니다.
+                            </p>
+                        </div>
+                         <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="font-semibold text-slate-700">
+                                <span class="text-rose-600 font-bold">[공지]</span> 겨울방학 특강 수요 조사
+                            </p>
+                            <p class="text-sm text-slate-500 mt-1">조사 기간: 10월 15일 ~ 10월 22일</p>
+                            <p class="text-sm text-slate-600 mt-2">
+                                알찬 겨울방학을 위한 특강 개설을 위해 수요 조사를 진행합니다. 배부된 가정통신문을 작성하여 제출해 주세요.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 로딩 스피너 -->
+        <div id="loader" class="loader hidden"></div>
+        
+        <!-- 학생별 데이터가 표시될 영역 -->
+        <div id="student-data-container" class="hidden">
+            <!-- 0. 반별 공지사항 -->
+            <section id="class-announcements-info" class="mb-16">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-1 border-l-4 border-sky-500 pl-3">반별 공지사항</h2>
+                        <p class="text-slate-500 mb-6">우리 반의 주요 소식 및 변경 사항을 확인해 주세요.</p>
+                        <div id="class-announcements-body" class="space-y-4">
+                            <!-- 반별 공지 데이터가 여기에 채워집니다. -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. 수업 안내 -->
+            <section id="class-info" class="mb-16">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-1 border-l-4 border-indigo-500 pl-3">수업 종합 안내</h2>
+                        <p class="text-slate-500 mb-6">현재 수강 중인 수업 정보입니다.</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-600 uppercase tracking-wider">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 rounded-tl-lg">과목</th>
+                                        <th scope="col" class="px-6 py-3">담당 선생님</th>
+                                        <th scope="col" class="px-6 py-3">수업 시간</th>
+                                        <th scope="col" class="px-6 py-3">강의실</th>
+                                        <th scope="col" class="px-6 py-3 rounded-tr-lg">수업 목표</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="class-info-body" class="divide-y divide-slate-200">
+                                    <!-- 학생 데이터가 여기에 채워집니다. -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 성적 안내 -->
+            <section id="grade-info" class="mb-16">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-1 border-l-4 border-teal-500 pl-3">최근 성적 및 학습 평가</h2>
+                        <p class="text-slate-500 mb-6">데일리 테스트 결과.</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-600 uppercase tracking-wider">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 rounded-tl-lg">평가 일자</th>
+                                        <th scope="col" class="px-6 py-3">고2 화학 2학기 기말대비 1회차</th>
+                                        <th scope="col" class="px-6 py-3">데일리 테스트</th>
+                                        <th scope="col" class="px-6 py-3">점수</th>
+                                        <th scope="col" class="px-6 py-3">반 평균</th>
+                                        <th scope="col" class="px-6 py-3 rounded-tr-lg">선생님 총평</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="grade-info-body" class="divide-y divide-slate-200">
+                                    <!-- 학생 데이터가 여기에 채워집니다. -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 과제물 상태 -->
+            <section id="homework-status" class="mb-16">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-1 border-l-4 border-rose-500 pl-3">과제물 제출 현황 및 피드백</h2>
+                        <p class="text-slate-500 mb-6">최근 제출한 과제물의 상태와 선생님의 피드백입니다.</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-600 uppercase tracking-wider">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 rounded-tl-lg">과제 부여일</th>
+                                        <th scope="col" class="px-6 py-3">과목</th>
+                                        <th scope="col" class="px-6 py-3">과제 내용</th>
+                                        <th scope="col" class="px-6 py-3">제출 기한</th>
+                                        <th scope="col" class="px-6 py-3">제출 여부</th>
+                                        <th scope="col" class="px-6 py-3 rounded-tr-lg">선생님 피드백</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="homework-status-body" class="divide-y divide-slate-200">
+                                    <!-- 학생 데이터가 여기에 채워집니다. -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+    
+    <!-- AI 리포트 Modal -->
+    <div id="ai-report-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-11/12 max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 class="text-xl font-bold text-indigo-600">✨ AI 종합 학습 리포트</h3>
+                <button id="close-modal-btn" class="text-slate-500 hover:text-slate-800 text-2xl font-bold">&times;</button>
+            </div>
+            <div id="modal-content" class="p-6 overflow-y-auto">
+                <!-- 로딩 스피너 -->
+                <div id="modal-loader" class="text-center py-10">
+                    <div class="loader"></div>
+                    <p class="mt-4 text-slate-600">AI가 학생의 데이터를 분석 중입니다. 잠시만 기다려 주세요...</p>
+                </div>
+                <!-- 리포트 내용 -->
+                <div id="report-output" class="prose max-w-none text-slate-700 whitespace-pre-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 전체 데이터 부분 ---
+            const classData = [];
+            
+            // --- 20개반, 반별 30명 학생을 위한 가상 데이터 생성 함수 ---
+            function generateMockData() {
+                const firstNames = ["민준", "서준", "도윤", "시우", "주원", "예준", "지호", "하준", "준우", "은우"];
+                const lastNames = ["김", "이", "박", "최", "정", "강", "조", "윤", "장", "임"];
+                const subjects = ['고2 화학 I', '고2 물리 I', '고2 생명과학 I'];
+                const teachers = ['차병건 선생님', '이수아 선생님', '박서준 선생님'];
+                const classTimes = ['월,수,금 16:00-18:00', '화,목 17:00-19:00', '토 10:00-13:00'];
+                const classRooms = ['301호', '402호', '과학실 A'];
+                const goals = ['수능 1등급 달성', '논리적 문제 해결 능력 향상', '내신 만점 개념 완성'];
+                const testTypes = ['월간 평가', '단원 평가', '주간 테스트', '모의고사', '실험 보고서'];
+                const comments = [
+                    '기본 개념이 탄탄하고 응용력이 뛰어납니다.', '실수 줄이기 연습이 중요합니다.', '고난도 문제 접근 방식이 좋습니다.',
+                    '전반적인 이해도는 우수하나, 세부 내용 파악에서 실수가 있습니다.', '실험 설계 및 결론 도출 과정이 매우 논리적입니다.',
+                    '계산 실수가 잦습니다. 검토하는 습관을 들여야 합니다.', '서술형 문제 대비가 필요합니다.'
+                ];
+                const homeworkContents = ['화학 반응식 연습문제 p.50', '역학 파트 오답노트 정리', '유전 파트 기출문제 1회분 풀이'];
+                const homeworkStatuses = [
+                    { text: '제출 완료', color: 'text-green-600' },
+                    { text: '미제출', color: 'text-red-600' }
+                ];
+
+                for (let i = 1; i <= 20; i++) {
+                    const classInfo = {
+                        id: i,
+                        name: i === 1 ? '시대인재 고2 화학 내신 2학기 기말대비' : (i === 2 ? '대치이강 영통 고2 화학 내신 2학기 기말대비' : `${i}반`),
+                        students: []
+                    };
+                    
+                    // --- 반별 공지사항 데이터 생성 ---
+                    const classAnnouncements = [
+                        {
+                            category: '보강',
+                            color: 'text-indigo-600',
+                            title: `${i % 2 === 0 ? '물리 I' : '화학 I'} 심화 문제 풀이 보강 안내`,
+                            date: `보강일: 10월 25일 (토) 14:00`,
+                            content: `이번 주 토요일 ${i}반 학생들을 대상으로 심화 문제 풀이 보강이 진행됩니다. 대상 학생들은 전원 참석 바랍니다.`
+                        },
+                        {
+                            category: '과제',
+                            color: 'text-rose-600',
+                            title: `주간 테스트 오답노트 제출`,
+                            date: `제출 기한: 10월 24일 (금) 까지`,
+                            content: `지난 주간 테스트 오답노트를 꼼꼼히 정리하여 금요일 수업 전까지 담당 선생님께 제출해 주세요.`
+                        }
+                    ];
+
+                    for (let j = 1; j <= 30; j++) {
+                        const studentId = (i - 1) * 30 + j;
+                        const student = {
+                            id: studentId,
+                            name: `${lastNames[Math.floor(Math.random() * lastNames.length)]}${firstNames[Math.floor(Math.random() * firstNames.length)]}`,
+                            classes: [],
+                            grades: [],
+                            homeworks: [],
+                            classAnnouncements: classAnnouncements, // 반별 공지 할당
+                        };
+
+                        for (let k = 0; k < subjects.length; k++) {
+                            student.classes.push({ subject: subjects[k], teacher: teachers[k], time: classTimes[k], room: classRooms[k], goal: goals[k] });
+                        }
+                        for (let k = 0; k < 5; k++) {
+                            const score = Math.floor(Math.random() * 41) + 60;
+                            const avg = score - Math.floor(Math.random() * 10) + 2;
+                            student.grades.push({ date: `2025.${Math.floor(Math.random() * 3) + 8}.${Math.floor(Math.random() * 28) + 1}`, subject: subjects[Math.floor(Math.random() * subjects.length)], type: testTypes[Math.floor(Math.random() * testTypes.length)], score: `${score}점`, avg: `${avg}점`, comment: comments[Math.floor(Math.random() * comments.length)] });
+                        }
+                        for (let l = 0; l < 5; l++) {
+                            const status = homeworkStatuses[Math.floor(Math.random() * homeworkStatuses.length)];
+                            student.homeworks.push({ assignedDate: `2025.10.${Math.floor(Math.random() * 14) + 1}`, subject: subjects[Math.floor(Math.random() * subjects.length)], content: homeworkContents[Math.floor(Math.random() * homeworkContents.length)], dueDate: `2025.10.${Math.floor(Math.random() * 10) + 15}`, status: status.text, statusColor: status.color, feedback: status.text === '제출 완료' ? '꼼꼼하게 잘 풀었습니다.' : '기한 내 제출 바랍니다.' });
+                        }
+                        classInfo.students.push(student);
+                    }
+                    classData.push(classInfo);
+                }
+            }
+            generateMockData();
+
+            // --- DOM 요소 ---
+            const classSelect = document.getElementById('class-select');
+            const studentSelectContainer = document.getElementById('student-select-container');
+            const studentSelect = document.getElementById('student-select');
+            const mainTitle = document.getElementById('main-title');
+            const loader = document.getElementById('loader');
+            const studentDataContainer = document.getElementById('student-data-container');
+            const classAnnouncementsBody = document.getElementById('class-announcements-body');
+            const classInfoBody = document.getElementById('class-info-body');
+            const gradeInfoBody = document.getElementById('grade-info-body');
+            const homeworkStatusBody = document.getElementById('homework-status-body');
+            const aiFeatureSection = document.getElementById('ai-feature-section');
+            const generateReportBtn = document.getElementById('generate-report-btn');
+            const aiReportModal = document.getElementById('ai-report-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalLoader = document.getElementById('modal-loader');
+            const reportOutput = document.getElementById('report-output');
+
+            // --- 반 선택 드롭다운 채우기 ---
+            function populateClassSelector() {
+                classData.forEach(c => {
+                    const option = document.createElement('option');
+                    option.value = c.id;
+                    option.textContent = c.name;
+                    classSelect.appendChild(option);
+                });
+            }
+
+            // --- 학생 선택 드롭다운 채우기 ---
+            function populateStudentSelector(classId) {
+                const selectedClass = classData.find(c => c.id == classId);
+                studentSelect.innerHTML = '<option value="">-- 학생을 선택하세요 --</option>';
+
+                if (selectedClass) {
+                    selectedClass.students.forEach(student => {
+                        const option = document.createElement('option');
+                        option.value = student.id;
+                        option.textContent = student.name;
+                        studentSelect.appendChild(option);
+                    });
+                    studentSelectContainer.classList.remove('hidden');
+                } else {
+                    studentSelectContainer.classList.add('hidden');
+                }
+            }
+
+            // --- 학생 데이터 렌더링 ---
+            function renderStudentData(classId, studentId) {
+                const selectedClass = classData.find(c => c.id == classId);
+                const student = selectedClass?.students.find(s => s.id == studentId);
+                
+                if (!student) {
+                    mainTitle.textContent = '차병건 1등 과학 연구소';
+                    studentDataContainer.classList.add('hidden');
+                    aiFeatureSection.classList.add('hidden');
+                    return;
+                }
+                
+                studentDataContainer.classList.add('hidden');
+                loader.classList.remove('hidden');
+                aiFeatureSection.classList.add('hidden');
+
+                setTimeout(() => {
+                    mainTitle.textContent = `${student.name} 학생 종합 안내문`;
+                    
+                    // 반별 공지사항 렌더링
+                    classAnnouncementsBody.innerHTML = student.classAnnouncements.map(a => `
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="font-semibold text-slate-700">
+                                <span class="${a.color} font-bold">[${a.category}]</span> ${a.title}
+                            </p>
+                            <p class="text-sm text-slate-500 mt-1">${a.date}</p>
+                            <p class="text-sm text-slate-600 mt-2">${a.content}</p>
+                        </div>
+                    `).join('');
+
+                    classInfoBody.innerHTML = student.classes.map(c => `<tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium">${c.subject}</td><td class="px-6 py-4">${c.teacher}</td><td class="px-6 py-4">${c.time}</td><td class="px-6 py-4">${c.room}</td><td class="px-6 py-4 text-slate-600">${c.goal}</td></tr>`).join('');
+                    gradeInfoBody.innerHTML = student.grades.map(g => `<tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium">${g.date}</td><td class="px-6 py-4">${g.subject}</td><td class="px-6 py-4">${g.type}</td><td class="px-6 py-4"><span class="font-bold text-indigo-600">${g.score}</span> / 100점</td><td class="px-6 py-4">${g.avg}</td><td class="px-6 py-4 text-slate-600">${g.comment}</td></tr>`).join('');
+                    homeworkStatusBody.innerHTML = student.homeworks.map(h => `<tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium">${h.assignedDate}</td><td class="px-6 py-4">${h.subject}</td><td class="px-6 py-4 text-slate-600">${h.content}</td><td class="px-6 py-4">${h.dueDate}</td><td class="px-6 py-4"><span class="font-semibold ${h.statusColor}">${h.status}</span></td><td class="px-6 py-4 text-slate-600">${h.feedback}</td></tr>`).join('');
+                    
+                    loader.classList.add('hidden');
+                    studentDataContainer.classList.remove('hidden');
+                    aiFeatureSection.classList.remove('hidden');
+                }, 500);
+            }
+
+            // --- AI 리포트 생성 (Gemini API 호출) ---
+            async function generateAIReport(classId, studentId) {
+                const selectedClass = classData.find(c => c.id == classId);
+                const student = selectedClass?.students.find(s => s.id == studentId);
+                if (!student) return;
+
+                modalLoader.style.display = 'block';
+                reportOutput.innerHTML = '';
+                aiReportModal.style.display = 'flex';
+
+                const systemPrompt = "당신은 학생의 학업 성취도와 잠재력을 깊이 이해하는 경험 많은 교육 컨설턴트입니다. 제공된 학생 데이터를 바탕으로, 학부모님을 위한 종합적인 분석 리포트를 작성해 주세요. 리포트는 긍정적이고 건설적인 어조를 유지해야 합니다. 먼저 학생의 강점을 칭찬하고, 그 다음 개선이 필요한 영역을 구체적인 학습 전략과 함께 제안해 주세요. 마지막으로, 전반적인 요약과 격려의 말로 마무리합니다. 전문적이면서도 따뜻하고 진심 어린 태도로 작성해 주세요. 응답은 마크다운 형식으로 보기 좋게 정리해주세요.";
+                
+                let userData = `학생 이름: ${student.name} (${selectedClass.name})\n\n`;
+                userData += "최근 성적 및 평가:\n";
+                student.grades.forEach(g => {
+                    userData += `- ${g.date}, ${g.subject}, ${g.type}: ${g.score}, 선생님 총평: ${g.comment}\n`;
+                });
+                userData += "\n과제물 제출 현황:\n";
+                student.homeworks.forEach(h => {
+                    userData += `- ${h.subject} (${h.content}): ${h.status}\n`;
+                });
+                userData += "\n위 데이터를 바탕으로 종합 리포트를 작성해 주세요.";
+                
+                const apiKey = ""; // API 키가 필요하지 않습니다.
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    contents: [{ parts: [{ text: userData }] }],
+                };
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API 요청 실패: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (text) {
+                        let html = text
+                            .replace(/### (.*)/g, '<h3 class="text-lg font-bold mt-4 mb-2">$1</h3>')
+                            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                            .replace(/^\* (.*)$/gm, '<li class="ml-4 list-disc">$1</li>')
+                            .replace(/\n/g, '<br>');
+                        reportOutput.innerHTML = html.replace(/<br><li/g, '<li');
+                    } else {
+                        reportOutput.textContent = "AI로부터 응답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.";
+                    }
+                } catch (error) {
+                    console.error("Gemini API 호출 중 오류 발생:", error);
+                    reportOutput.textContent = "리포트 생성 중 오류가 발생했습니다. 인터넷 연결을 확인하거나 잠시 후 다시 시도해 주세요.";
+                } finally {
+                    modalLoader.style.display = 'none';
+                }
+            }
+            
+            // --- 이벤트 리스너 ---
+            classSelect.addEventListener('change', (e) => {
+                const selectedClassId = e.target.value;
+                studentDataContainer.classList.add('hidden');
+                aiFeatureSection.classList.add('hidden');
+                mainTitle.textContent = '차병건 1등 과학 연구소';
+                populateStudentSelector(selectedClassId);
+            });
+
+            studentSelect.addEventListener('change', (e) => {
+                const selectedStudentId = e.target.value;
+                const selectedClassId = classSelect.value;
+                if (selectedStudentId) {
+                    renderStudentData(selectedClassId, selectedStudentId);
+                } else {
+                    mainTitle.textContent = '차병건 1등 과학 연구소';
+                    studentDataContainer.classList.add('hidden');
+                    aiFeatureSection.classList.add('hidden');
+                }
+            });
+
+            generateReportBtn.addEventListener('click', () => {
+                const selectedClassId = classSelect.value;
+                const selectedStudentId = studentSelect.value;
+                if(selectedClassId && selectedStudentId) {
+                    generateAIReport(selectedClassId, selectedStudentId);
+                }
+            });
+
+            closeModalBtn.addEventListener('click', () => { aiReportModal.style.display = 'none'; });
+            aiReportModal.addEventListener('click', (e) => {
+                if(e.target === aiReportModal) { aiReportModal.style.display = 'none'; }
+            });
+
+            // --- 초기화 ---
+            populateClassSelector();
+        });
+    </script>
+</body>
+</html>
+
+
+
